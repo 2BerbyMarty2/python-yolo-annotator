@@ -1,0 +1,11 @@
+# YOLO Architect (Safe Mode) - Requirements
+# Python 3.6+
+
+# Image processing library
+Pillow>=9.0.0
+
+# Note: tkinter is part of the Python standard library
+# If tkinter is not available on your system:
+# - Ubuntu/Debian: sudo apt-get install python3-tk
+# - macOS: Comes pre-installed with Python
+# - Windows: Comes pre-installed with Python
