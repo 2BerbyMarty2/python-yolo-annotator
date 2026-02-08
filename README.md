@@ -1,202 +1,181 @@
 # YOLO Architect (Safe Mode)
 
-A professional, Python-based desktop application for manual image annotation tailored for YOLO object detection models. Built with safety in mind — your original files are never modified.
+> **A professional, non-destructive desktop application for rapid YOLO dataset creation.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Python](https://img.shields.io/badge/python-3.6+-green)
-![License](https://img.shields.io/badge/license-MIT-orange)
+**YOLO Architect** is a Python-based annotation tool designed specifically for computer vision workflows. Unlike other labelers, it prioritizes **Data Safety**: it never modifies your source images. Instead, it reads from a source and constructs a clean, standardized dataset in a separate destination folder.
+
+
+---
 
 ## 🎯 Key Features
 
 ### 🛡️ Safe Mode Architecture
-- **Read-Only Source**: Original images are never modified, renamed, or deleted
-- **Safe Export**: Copies images to destination folder with systematic renaming
-- **Non-Destructive**: All operations preserve your source data integrity
+
+* **Read-Only Source:** Your original image library is never touched, renamed, or deleted.
+* **Safe Export:** Images are copied to the destination only when processed.
+* **Zero Corruption:** Eliminates the risk of accidental data loss during tagging.
 
 ### ⚡ Rapid Workflow
-- **Keyboard Shortcuts**: 
-  - `Enter` / `Space`: Save and load next image
-  - `Delete` / `Backspace`: Remove selected box or undo last action
-  - `Tab`: Cycle through classes
-- **Visual Feedback**: Real-time bounding box visualization
-- **Progress Tracking**: Built-in progress bar and statistics
+
+* **Smart Shortcuts:** Optimized keybindings (`Space`, `Tab`, `Enter`) for high-speed labeling.
+* **Auto-Advance:** Automatically saves and loads the next image upon confirmation.
+* **Visual Feedback:** Real-time bounding box visualization with undo capabilities.
 
 ### 🎨 Professional UI
-- **Dark Mode**: Eye-friendly interface for long annotation sessions
-- **Dashboard Sidebar**: Live stats, file info, and bounding box list
-- **Responsive Canvas**: Auto-scales images while maintaining aspect ratio
+
+* **Dark Mode:** A modern, high-contrast interface designed to reduce eye strain.
+* **Live Dashboard:** Sidebar displays real-time stats, image resolution, and active box lists.
+* **Responsive Canvas:** Auto-scales high-res images to fit your screen without distortion.
 
 ### 📂 Smart Organization
-- **Automatic Naming**: `<object-name>_<date>_<index>.jpg`
-- **Standard Output**: YOLO-format `.txt` files with normalized coordinates
-- **Training Ready**: Auto-generates `data.yaml` configuration file
 
-## 📋 Requirements
+* **Auto-Renaming:** Outputs files as `<object-name>_<date>_<index>.jpg` to prevent duplicates.
+* **YOLO Ready:** Generates standardized `.txt` labels with normalized coordinates ().
+* **Auto-Config:** Automatically generates the `data.yaml` required for YOLOv5/v8 training.
 
-- **Operating System**: Windows, macOS, or Linux
-- **Python**: Version 3.6 or higher
-- **Dependencies**:
-  - `tkinter` (usually pre-installed with Python)
-  - `Pillow` (Python Imaging Library)
+---
 
 ## 🚀 Installation
 
-### Step 1: Install Python
-Make sure Python 3.6+ is installed on your system. Check with:
+### Prerequisites
+
+* **Python 3.6+**
+* **Pip** (Python Package Installer)
+
+### Setup Steps
+
+1. **Clone the Repository**
 ```bash
-python --version
+git clone https://github.com/yourusername/yolo-architect.git
+cd yolo-architect
+
 ```
 
-### Step 2: Install Pillow
+
+2. **Install Dependencies**
+The only external requirement is `Pillow` for image processing.
 ```bash
 pip install Pillow
+
 ```
 
-### Step 3: Download the Application
-Download all 4 Python files to the same folder:
-- `main.py`
-- `visualizer.py`
-- `saver.py`
-- `yolo_config.py`
 
-## 📖 Usage Guide
+3. **Run the Application**
+```bash
+python main.py
 
-### Quick Start
+```
 
-1. **Launch the Application**
-   ```bash
-   python main.py
-   ```
 
-2. **Select Source Folder**
-   - Click "Select Source Folder"
-   - Choose the folder containing your raw images
-   - Supports: JPG, PNG, BMP, TIFF, WEBP
 
-3. **Select Destination Folder**
-   - Click "Select Destination Folder"
-   - Choose where the annotated dataset will be saved
-   - The app will create `images/` and `labels/` subdirectories
+---
 
-4. **Configure Classes**
-   - Click "Configure Classes"
-   - Enter an object name (e.g., "drone", "vehicle")
-   - List your classes, one per line (e.g., "fighter", "bomber", "cargo")
-   - Click "Save Configuration"
+## 📖 Quick Start Guide
 
-5. **Start Annotating**
-   - Click and drag on the image to draw bounding boxes
-   - Use `Tab` to switch between classes
-   - Press `Enter` to save and move to the next image
-   - Use `Delete` to remove boxes
+1. **Launch:** Run `python main.py`.
+2. **Select Source:** Choose the folder containing your raw/messy images.
+3. **Select Destination:** Choose an empty folder where you want the clean dataset to be built.
+4. **Configure:**
+* Enter a **Project Name** (e.g., `drone`, `car`).
+* Define your **Classes** (e.g., `0: cat`, `1: dog`) in the popup.
 
-6. **Finish**
-   - Click "Done" when complete
-   - Your dataset is ready in the destination folder
 
-### Keyboard Shortcuts
+5. **Annotate:**
+* Draw boxes using the mouse.
+* Press **`Tab`** to switch classes.
+* Press **`Space`** or **`Enter`** to save and go to the next image.
 
-| Key | Action |
-|-----|--------|
-| `Enter` | Save current image and load next |
-| `Space` | Alternative save and next |
-| `Delete` | Remove selected box |
-| `Backspace` | Remove selected box or undo last |
-| `Tab` | Cycle through classes |
 
-### Mouse Controls
+6. **Finish:** Click **Done** to finalize the session.
 
-- **Left Click + Drag**: Draw bounding box
-- **Click on Box List**: Select a specific box for deletion
+---
+
+## 🎮 Controls & Shortcuts
+
+| Key / Action | Function |
+| --- | --- |
+| **`Enter`** / **`Space`** | **Save** current image and load **Next** |
+| **`Tab`** | **Cycle** through defined classes (e.g., 0 → 1 → 2) |
+| **`Delete`** | Delete the **selected** box from the sidebar list |
+| **`Backspace`** | **Undo** the last drawn box |
+| **Left Click + Drag** | Draw a bounding box |
+
+---
 
 ## 📁 Output Structure
 
-After annotation, your destination folder will contain:
+The application automatically structures your data for YOLO training:
 
-```
+```text
 Destination_Folder/
 │
-├── data.yaml                    # YOLO configuration file
+├── data.yaml            # Auto-generated config for AI training
 │
-├── images/                      # Annotated images (renamed copies)
+├── images/              # Renamed, safe copies of your images
 │   ├── drone_20231027_0.jpg
 │   ├── drone_20231027_1.jpg
 │   └── ...
 │
-└── labels/                      # YOLO annotation files
+└── labels/              # Corresponding YOLO annotation files
     ├── drone_20231027_0.txt
     ├── drone_20231027_1.txt
     └── ...
+
 ```
 
-### YOLO Label Format
+### Label Format (`.txt`)
 
-Each `.txt` file contains one line per bounding box:
-```
+Each text file uses standard YOLO normalized coordinates:
+
+```text
 <class_id> <x_center> <y_center> <width> <height>
+
 ```
-
-All coordinates are normalized (0.0 to 1.0).
-
-### data.yaml Example
-
-```yaml
-# YOLO Dataset Configuration
-# Generated by YOLO Architect (Safe Mode)
-
-train: ./images
-val: ./images
-
-nc: 3
-names: ['fighter', 'bomber', 'cargo']
-```
-
-## 🎓 Tips & Best Practices
-
-1. **Start Small**: Test with a few images first to ensure proper setup
-2. **Consistent Classes**: Use the same class names across your entire dataset
-3. **Quality Over Quantity**: Accurate boxes are more important than speed
-4. **Regular Saves**: The app auto-saves on each "Next" action
-5. **Backup Source**: Keep your original images in a safe location
-
-## 🔧 Troubleshooting
-
-### Issue: "No module named 'PIL'"
-**Solution**: Install Pillow
-```bash
-pip install Pillow
-```
-
-### Issue: Images not loading
-**Solution**: Check file extensions (must be .jpg, .png, .bmp, .tiff, or .webp)
-
-### Issue: tkinter not found
-**Solution**: 
-- **Ubuntu/Debian**: `sudo apt-get install python3-tk`
-- **macOS**: tkinter comes with Python
-- **Windows**: tkinter comes with Python
-
-### Issue: Boxes not visible
-**Solution**: Ensure you've configured classes before drawing boxes
-
-## 🤝 Contributing
-
-This is an open-source project. Feel free to:
-- Report bugs
-- Suggest features
-- Submit pull requests
-- Share your improvements
-
-## 📄 License
-
-MIT License - Free to use, modify, and distribute.
-
-## 🙏 Acknowledgments
-
-Built for the computer vision community to simplify YOLO dataset creation.
 
 ---
 
-**Happy Annotating! 🎯**
+## 🏗 Project Architecture
 
-For questions or support, please open an issue on the project repository.
+The application is modularized for maintainability:
+
+| Module | Description |
+| --- | --- |
+| **`main.py`** | **The Controller:** Manages the UI window, user input, and app lifecycle. |
+| **`visualizer.py`** | **The View:** Handles image rendering, resizing, and drawing graphics on the canvas. |
+| **`saver.py`** | **The Backend:** Handles file I/O, safe copying, renaming, and coordinate normalization. |
+| **`yolo_config.py`** | **The Config:** Manages the setup dialogs for class names and YAML generation. |
+
+---
+
+## 🔧 Troubleshooting
+
+* **`ModuleNotFoundError: No module named 'PIL'`**
+* *Solution:* You skipped the installation step. Run `pip install Pillow`.
+
+
+* **Images look distorted or don't load**
+* *Solution:* Ensure your source folder contains valid image formats (`.jpg`, `.png`, `.bmp`, `.webp`).
+
+
+* **Tkinter errors on Linux**
+* *Solution:* You may need to install the system-level library: `sudo apt-get install python3-tk`.
+
+
+
+---
+
+## 🤝 Acknowledgments
+
+* **Google Gemini:** Code generation, architectural advice, and documentation assistance provided by Google Gemini.
+* **Pillow (PIL):** Used for robust image processing.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](https://www.google.com/search?q=LICENSE) file for details.
+
+---
+
+> **Built for the Computer Vision Community.**
+> If you find this tool useful, please star the repository! ⭐
